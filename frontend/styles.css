@@ -1,0 +1,242 @@
+:root {
+    --bg: #f6f1e8;
+    --panel: rgba(255, 255, 255, 0.82);
+    --ink: #1d2636;
+    --muted: #5c6577;
+    --accent: #d95d39;
+    --accent-dark: #8c2f39;
+    --success: #2a9d8f;
+    --border: rgba(29, 38, 54, 0.08);
+    --shadow: 0 20px 60px rgba(39, 31, 24, 0.12);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: "Outfit", sans-serif;
+    color: var(--ink);
+    background:
+        radial-gradient(circle at top left, rgba(217, 93, 57, 0.18), transparent 28%),
+        radial-gradient(circle at bottom right, rgba(42, 157, 143, 0.14), transparent 24%),
+        linear-gradient(135deg, #fff8ef 0%, #f3eee5 52%, #efe6d6 100%);
+}
+
+.app-shell {
+    width: min(1120px, calc(100% - 32px));
+    margin: 0 auto;
+    padding: 32px 0 48px;
+}
+
+.hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 24px;
+    align-items: stretch;
+    margin-bottom: 24px;
+}
+
+.hero-copy,
+.hero-card,
+.panel {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(12px);
+    box-shadow: var(--shadow);
+    border-radius: 24px;
+}
+
+.hero-copy {
+    padding: 38px;
+}
+
+.eyebrow,
+.panel-kicker,
+.card-label {
+    margin: 0 0 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+    font-size: 0.76rem;
+    color: var(--accent-dark);
+    font-weight: 700;
+}
+
+.hero-copy h1,
+.hero-card h2,
+.panel h3 {
+    margin: 0 0 12px;
+}
+
+.hero-copy h1 {
+    font-size: clamp(2.3rem, 4vw, 4.2rem);
+    line-height: 0.96;
+    max-width: 12ch;
+}
+
+.lead,
+#state-description,
+.step-card p,
+.history-list li,
+.meta-label {
+    color: var(--muted);
+}
+
+.lead {
+    max-width: 58ch;
+    font-size: 1.05rem;
+}
+
+.hero-card {
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(160deg, rgba(140, 47, 57, 0.96), rgba(217, 93, 57, 0.9));
+    color: #fff8f1;
+}
+
+.hero-card .card-label,
+.hero-card #state-description {
+    color: rgba(255, 248, 241, 0.82);
+}
+
+.content-grid {
+    display: grid;
+    grid-template-columns: 1.08fr 0.92fr;
+    gap: 24px;
+    margin-bottom: 24px;
+}
+
+.panel {
+    padding: 28px;
+}
+
+.panel-header,
+.order-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    align-items: center;
+}
+
+.order-meta {
+    margin: 24px 0;
+    padding: 18px 20px;
+    border-radius: 18px;
+    background: rgba(29, 38, 54, 0.04);
+}
+
+.order-meta strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 1.05rem;
+}
+
+.actions-box h4 {
+    margin-bottom: 14px;
+}
+
+.actions-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+button {
+    border: 0;
+    border-radius: 999px;
+    cursor: pointer;
+    font-family: inherit;
+    font-weight: 700;
+    transition: transform 0.18s ease, opacity 0.18s ease, box-shadow 0.18s ease;
+}
+
+button:hover {
+    transform: translateY(-1px);
+}
+
+.action-btn,
+.reset-btn,
+.secondary-btn {
+    padding: 12px 18px;
+}
+
+.action-btn {
+    background: var(--ink);
+    color: white;
+    box-shadow: 0 12px 24px rgba(29, 38, 54, 0.18);
+}
+
+.secondary-btn {
+    background: white;
+    color: var(--ink);
+    border: 1px solid var(--border);
+}
+
+.reset-btn {
+    background: var(--success);
+    color: white;
+}
+
+.history-list {
+    list-style: none;
+    margin: 20px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+    max-height: 420px;
+    overflow: auto;
+}
+
+.history-list li {
+    padding: 14px 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(29, 38, 54, 0.07);
+}
+
+.explanation-panel {
+    overflow: hidden;
+}
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+}
+
+.step-card {
+    padding: 18px;
+    border-radius: 20px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(255, 248, 239, 0.86));
+    border: 1px solid rgba(29, 38, 54, 0.08);
+}
+
+.step-card span {
+    display: inline-flex;
+    width: 36px;
+    height: 36px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: var(--accent);
+    color: white;
+    font-weight: 700;
+}
+
+@media (max-width: 900px) {
+    .hero,
+    .content-grid,
+    .steps {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-copy h1 {
+        max-width: 100%;
+    }
+}
